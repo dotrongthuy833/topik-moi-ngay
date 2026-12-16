@@ -49,7 +49,7 @@ window.createTopikLab=function(host){
       <div class="lb-summary">${icon(write?'pen':'clock',20)}<span>${write?support[ui.level]+' '+(ui.type==='all'?'Làm lần lượt từ câu 51.':''):recorded?'Chọn từ câu '+range+' của kỳ 64, ưu tiên nhóm chưa làm. Đồng hồ tính theo thời lượng bản ghi và cộng 2 phút mỗi nhóm.':'Thời gian '+Math.floor(seconds/60)+' phút'+(seconds%60?' '+seconds%60+' giây':'')+' · Tự nộp khi hết giờ'}</span></div>
       ${btn('start',icon('play',18)+'Bắt đầu thi thử','primary full')}
       </section><aside class="lb-stack"><section class="panel lb-stack"><div class="lb-row"><span class="stat-icon green">${icon('lightbulb')}</span><h3>${write?'Cách đánh giá bài viết':'Sau khi nộp bài'}</h3></div>
-      ${write?'<p>Xem gợi ý về độ dài và cấu trúc, chấm bằng AI hoặc đối chiếu bài mẫu để tự đánh giá.</p><p class="muted">Điểm tự chấm không dùng để xếp cấp TOPIK.</p>':'<p>Nhận điểm theo tỷ lệ đúng, xem lời giải từng câu và luyện thêm dạng còn yếu.</p><p class="muted">Câu sai hoặc bỏ trống sẽ được đưa vào lịch ôn. Điểm luyện tập không quy đổi thành cấp TOPIK.</p>'}
+      ${write?'<p>Máy kiểm tra các dấu hiệu về độ dài và cấu trúc. Bạn đối chiếu bài mẫu, tự chấm bốn tiêu chí và xem phần cần cải thiện.</p><p class="muted">Điểm tự chấm không dùng để xếp cấp TOPIK.</p>':'<p>Nhận điểm theo tỷ lệ đúng, xem lời giải từng câu và luyện thêm dạng còn yếu.</p><p class="muted">Câu sai hoặc bỏ trống sẽ được đưa vào lịch ôn. Điểm luyện tập không quy đổi thành cấp TOPIK.</p>'}
       ${recorded?'<div class="notice">Mỗi nhóm có 5 câu. Nhấn phát bản ghi rồi đánh dấu đáp án bên dưới trang đề. Bạn có thể nghe lại đến khi hết giờ.</div>':['listen','mixed'].includes(ui.skill)?'<div class="notice">Bài nghe dùng giọng tiếng Hàn của thiết bị. Bạn có thể nghe chậm hoặc mở lời thoại khi cần.</div>':''}
       ${link('mistakes','Sổ câu sai · '+engine.due().length+' câu đến hạn')}
       </section>${recent.length?`<section class="panel"><h3>Bài thi gần đây</h3>${historyList(recent)}</section>`:''}</aside></div>`;
@@ -303,7 +303,7 @@ window.createTopikLab=function(host){
       <h2>Câu ${w.number} · ${h(w.topic)}</h2><div class="lb-passage ko" lang="ko">${nl(w.prompt)}</div>
       ${s.level<3||checked?`<div class="notice green">${s.level===1||checked?h(hints[w.number]):h(w.guide)}</div>`:''}
       ${s.level===1&&!checked?`<details><summary>Gợi ý bằng bài mẫu</summary>${sample(w)}</details>`:''}
-      ${checked?`<div><h3>Bài của bạn</h3><p class="ko">${nl(draft)}</p></div>${feedback(w,draft)}${window.TopikWritingAI?.render({id:'lab:'+w.id,number:w.number,prompt:w.prompt,reference:w.sample,answer:draft})||''}${sample(w)}
+      ${checked?`<div><h3>Bài của bạn</h3><p class="ko">${nl(draft)}</p></div>${feedback(w,draft)}${sample(w)}
         <h3>Tự chấm từng tiêu chí</h3>
         <p>0 là chưa đạt, 5 là rất tốt. Bốn tiêu chí có trọng số bằng nhau.</p>
         <div class="lb-fields">${criteria.map((name,i)=>field('rate-'+ratingKeys[i],name,[['','Chọn mức'],...[0,1,2,3,4,5].map(v=>[v,v+'/5'])],ratings[ratingKeys[i]]??'')).join('')}</div>
